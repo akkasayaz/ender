@@ -1,18 +1,17 @@
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.edge.service import Service
+from selenium.webdriver.edge.options import Options
 
-# Set up Chrome options
-chrome_options = Options()
-# chrome_options.add_argument("--headless")  # Run in headless mode (no GUI)
-chrome_options.add_argument("--no-sandbox")
-chrome_options.add_argument("--disable-dev-shm-usage")
+# Set up Edge options
+edge_options = Options()
+# edge_options.add_argument("--headless")  # Run in headless mode (no GUI)
+edge_options.add_argument("--no-sandbox")
+edge_options.add_argument("--disable-dev-shm-usage")
 
-# Initialize the Chrome WebDriver
-driver = webdriver.Chrome(
-    service=Service(ChromeDriverManager().install()),
-    options=chrome_options
+# Initialize the Edge WebDriver with local driver path
+driver = webdriver.Edge(
+    service=Service("path/to/your/msedgedriver.exe"),  # Replace with your local msedgedriver path
+    options=edge_options
 )
 
 print("WebDriver created successfully")
